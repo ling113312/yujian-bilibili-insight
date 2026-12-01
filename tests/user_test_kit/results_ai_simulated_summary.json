@@ -1,0 +1,79 @@
+{
+  "source": "D:\\《大语言模型应用与开发》\\yujian-github\\tests\\user_test_kit\\results_ai_simulated.csv",
+  "data_source": [
+    "AI-simulated"
+  ],
+  "source_type": "AI-simulated",
+  "participants": 5,
+  "participant_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "rows": 25,
+  "success_rate": 0.96,
+  "avg_seconds": 29.36,
+  "avg_usefulness": 3.92,
+  "avg_errors": 0.44,
+  "by_task": {
+    "T1": {
+      "task_name": "单视频评论洞察",
+      "n": 5,
+      "success_rate": 1.0,
+      "avg_seconds": 29.6,
+      "avg_usefulness": 4.0
+    },
+    "T2": {
+      "task_name": "热点检索与战报",
+      "n": 5,
+      "success_rate": 1.0,
+      "avg_seconds": 34.4,
+      "avg_usefulness": 4.0
+    },
+    "T3": {
+      "task_name": "错误恢复",
+      "n": 5,
+      "success_rate": 1.0,
+      "avg_seconds": 22.0,
+      "avg_usefulness": 4.0
+    },
+    "T4": {
+      "task_name": "证据与对账",
+      "n": 5,
+      "success_rate": 1.0,
+      "avg_seconds": 33.4,
+      "avg_usefulness": 4.0
+    },
+    "T5": {
+      "task_name": "H5与手机入口",
+      "n": 5,
+      "success_rate": 0.8,
+      "avg_seconds": 27.4,
+      "avg_usefulness": 3.6
+    }
+  },
+  "quotes": [
+    "主题比评论列表直观，回复建议可以直接改",
+    "时间线有用，但希望默认看最近七天",
+    "提示能看懂，重新输入就好了",
+    "有原始评论证据，导出后能自己再算一遍",
+    "手机能打开，按钮有点密",
+    "适合快速看一条视频的舆情",
+    "热点战报最适合运营复盘",
+    "Cookie 失效提示能理解，但专业词有点多",
+    "对账数字清楚，能拿去汇报",
+    "移动端能完成主要操作",
+    "主题和证据适合课堂演示",
+    "趋势图直观，但时间范围要再解释",
+    "错误提示和恢复路径清楚",
+    "CSV 可以让学生自己复核",
+    "手机布局可用，投屏演示也行",
+    "能快速判断负面是否集中",
+    "热点样本回送分析很实用",
+    "出错后不用刷新，能继续做",
+    "回复建议需要人工再润色，但方向可用",
+    "手机能看风险，适合路上处理"
+  ]
+}

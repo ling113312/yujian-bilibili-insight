@@ -9,6 +9,7 @@
 - `TASK_SCRIPT.md`：主试逐字稿与 5 个任务
 - `results_template.csv`：录入模板，25 行 = 5 人 × 5 任务
 - `analyze_results.py`：汇总成功率、平均耗时、平均有用性
+- `results_ai_simulated.csv`：AI 模拟的补充数据，**不是真人实验**；只用于辅助探索，不能替代 `results.csv`
 
 ## 快速开始
 

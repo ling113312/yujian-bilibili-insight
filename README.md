@@ -185,7 +185,7 @@ python tests/user_test_kit/analyze_results.py tests/user_test_kit/results.csv
 - `acceptance_test.py`：B3/B6/C1/C2/C6 故障注入补测，结果写入 `tests/acceptance_results.json`。
 - `persona_test.py`：5 个角色化任务走查（模拟，不是真人实验），结果写入 `tests/persona_results.json` 与 `.md`。
 - `public_smoke_test.py`：验证 Render 公网 HTTPS、H5 资源、健康接口、示例分析、热点和执行轨迹，结果写入 `tests/public_smoke_results.json`。
-- `tests/user_test_kit/`：真实 5 人任务测试套件（知情同意、任务脚本、CSV、汇总脚本）；未填真实数据时不会生成统计结论。
+- `tests/user_test_kit/`：真实 5 人任务测试套件（知情同意、任务脚本、CSV、汇总脚本）；未填真实数据时不会生成统计结论。`results_ai_simulated.csv` 是明确标注的 AI 模拟补充数据，不是真人实验。
 
 前端单独构建检查：
 

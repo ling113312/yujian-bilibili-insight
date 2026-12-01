@@ -65,5 +65,5 @@ python tests/public_smoke_test.py
 python tests/user_test_kit/analyze_results.py tests/user_test_kit/results.csv
 ```
 
-未填写真实数据时会返回 `NO_DATA`，不得用模板冒充真人结果。只有真实完成 5 人任务测试后，才能把统计写入说明书和 PPT。
+未填写真实数据时会返回 `NO_DATA`，不得用模板冒充真人结果。`results_ai_simulated.csv` 是明确标注的 AI 模拟补充数据，只能作辅助探索，不能替代真人实验。只有真实完成 5 人任务测试后，才能把真人统计写入说明书和 PPT。
 
