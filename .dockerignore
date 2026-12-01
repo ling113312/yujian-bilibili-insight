@@ -1,0 +1,12 @@
+.git
+.gitignore
+.github
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/dist
+yujian.db
+*.exe
+*.log
+preview
+docs/产品设计说明书.pdf

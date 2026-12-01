@@ -1,69 +1,98 @@
-﻿# 系统架构
+﻿# 舆见架构说明
 
-「舆见」采用五层结构，核心原则是"统计走代码、语义走模型、失败可降级"。
+## 总览
 
 ```mermaid
 flowchart TB
-  subgraph P["展示层"]
-    UI[单页 Web 界面]
-    DASH[看板与图表]
-    CHAT[自然语言追问]
-    EXP[CSV / Markdown 导出]
+  subgraph C["客户端"]
+    H5["React + Ant Design H5"]
+    MP["微信小程序 web-view"]
   end
-  subgraph A["应用逻辑层"]
-    ROUTER[HTTP 路由]
-    COLLECT[B 站采集与动态解析]
-    CLEAN[清洗 去重 对账]
-    ORCH[分析编排与风险聚合]
-    REPORT[报告生成]
+  subgraph P["Python 服务"]
+    ROUTER["HTTP 路由 / 静态托管"]
+    API["JSON API"]
+    COLLECT["B站采集与 WBI"]
+    HOT["热点搜索与热度聚合"]
+    CLEAN["清洗 / 去重 / 对账"]
+    ANALYZE["LLM + 规则分析"]
+    REPORT["CSV / Markdown 导出"]
   end
-  subgraph I["智能层"]
-    LLM[LLM 客户端]
-    BATCH[批量方面情感]
-    INSIGHT[主题 建议 回复]
-    RULE[规则降级引擎]
+  subgraph D["数据"]
+    MEM["进程内会话状态"]
+    DB[("SQLite")]
   end
-  subgraph D["数据层"]
-    MEM[会话内存]
-    DB[(SQLite)]
-    FILE[CSV / Markdown]
+  subgraph E["外部"]
+    BILI["B站公开接口"]
+    LLM["OpenAI 兼容网关"]
   end
-  subgraph E["外部服务"]
-    BILI[B 站 WBI 接口]
-    GATE[CUC DeepSeek 网关]
-  end
-  UI --> ROUTER --> COLLECT --> CLEAN --> ORCH
+  MP --> H5
+  H5 --> API
+  API --> ROUTER
+  ROUTER --> COLLECT
+  ROUTER --> HOT
   COLLECT --> BILI
-  ORCH --> LLM --> GATE
-  ORCH --> BATCH
-  ORCH --> INSIGHT
-  ORCH --> RULE
-  CLEAN --> MEM
-  ORCH --> MEM
-  MEM --> DASH
-  ORCH --> DB
-  REPORT --> FILE
+  HOT --> BILI
+  COLLECT --> CLEAN --> ANALYZE
+  ANALYZE --> LLM
+  ANALYZE --> MEM
+  HOT --> MEM
+  CLEAN --> DB
+  ANALYZE --> DB
+  MEM --> API
+  REPORT --> API
 ```
 
-## 主链路
+## 分层
 
-1. 用户输入视频链接、动态链接或 BV/av 号。
-2. `extract_bvid` 提取标识；动态链接由 `resolve_dynamic` 解析到关联视频。
-3. `fetch_bili_comments` 使用 WBI 签名、UA、Referer 和可选 Cookie 分页采集。
-4. `clean_and_dedup` 去 HTML、空白、零宽字符，按 rpid 与文本哈希去重。
-5. `analyze_comments` 按 15 条一批、4 线程调用 LLM；失败批次回落规则。
-6. `aggregate` 与 `compute_risk` 只做确定性统计，不让模型直接算总数。
-7. `save_to_db` 写入 SQLite，页面渲染看板、证据、建议与追问入口。
+### 展示层
 
-## 关键约束
+- `frontend/`：Vite + React 19 + Ant Design 6，移动端优先。
+- 三个页签：评论洞察、热点百宝箱、设置。
+- `miniprogram/`：微信小程序 `web-view` 壳，加载同一套 H5。
 
-- 总量 = 入库 + 去重 + 失败。
-- 正面 + 中性 + 负面 = 分析总数。
-- LLM 失败时规则引擎接管，页面标注"规则降级"。
-- Cookie 与 API Key 只保存在本地，不写入日志、不打包。
+### 应用层
 
-## 代码入口
+- `app.py`：标准库 `ThreadingHTTPServer`。
+- 原来的服务端渲染页面保留在 `/classic`，用于构建产物缺失时回退。
+- 新增 JSON API：
 
-- `app.py`：单文件应用，包含采集、清洗、分析、聚合、页面渲染、导出与 HTTP 服务。
-- `tests/smoke_test.py`：启动临时端口，验证健康接口和演示模式全流程。
+```text
+GET  /api/state
+GET  /api/hot/words
+POST /api/analyze
+POST /api/hotspot
+POST /api/hotspot/random
+POST /api/chat
+POST /api/config
+GET  /export.md
+GET  /export.csv
+GET  /export.hot.md
+```
 
+### 分析层
+
+- 采集：B站 WBI 签名接口，支持视频/动态解析、评论分页、楼中楼。
+- 清洗：去重、对账、规则情感与方面识别。
+- 智能：LLM 批量方面情感 + 洞察生成；失败时规则兜底。
+- 热点：公开热词、关键词搜索、日期窗过滤、热度评分、UP主聚合、时间线、快照。
+
+### 数据层
+
+- 当前分析、当前热点、对话结果保存在进程内 `STATE`。
+- 评论与热点快照写入 SQLite `yujian.db`；数据目录默认是项目目录，Docker 下由 `YUJIAN_DATA_DIR=/data` 指向持久化卷。
+- 大模型 Key、Cookie 不返回给前端；H5 只能看到 `has_key` / `has_cookie` 标记。
+
+### 部署层
+
+- `Dockerfile`：多阶段构建 H5，再复制到 Python 运行时；`/data` 为持久化卷。
+- `docker-compose.yml`：应用容器 + Caddy 反向代理。
+- `Caddyfile`：按 `YUJIAN_DOMAIN` 自动申请和续期 HTTPS 证书。
+- 生产访问形态：`https://固定域名/`，不使用 `trycloudflare.com` 临时隧道。
+
+## 关键取舍
+
+1. **Ant Design 是 React Web 组件库**：不能直接在小程序运行，因此采用 H5 + `web-view` 壳。
+2. **Python 直接托管 H5**：`app.py` 检测 `frontend/dist`，存在时根路径返回 H5，避免再起一个 Web 服务器。
+3. **API 与页面解耦**：前端只依赖 JSON API，后续可替换为 Taro / 原生小程序。
+4. **可视化边界**：Ant Design 不提供图表，热度与情感图使用轻量 SVG/HTML，避免引入大型图表库。
+5. **可降级**：无 Key、断网、LLM 超时自动规则分析；热点实时失败自动演示数据并明确提示。

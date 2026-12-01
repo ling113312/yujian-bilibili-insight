@@ -1,36 +1,50 @@
 # 测试说明
 
-## 冒烟测试
+## 后端 + H5 冒烟
 
 ```bash
 python tests/smoke_test.py
+python tests/acceptance_test.py
+python tests/persona_test.py
 ```
 
-脚本会：
+- `acceptance_test.py`：B3/B6/C1/C2/C6 故障注入补测，结果写入 `tests/acceptance_results.json`；模拟结果不冒充生产日志。
+- `persona_test.py`：小颖、阿哲、林老师、周宁、陈晨 5 个角色化任务走查；这是模拟走查，不是真人实验，结果写入 `tests/persona_results.json`。
 
-1. 选择空闲端口启动 `app.py`；
-2. 请求 `/api/health`；
-3. 以 `demo=1&engine=rule` 调用 `/analyze`；
-4. 检查结果页是否包含"正面、中性、负面"；
-5. 关闭临时服务。
+检查项：
 
-成功输出：`SMOKE_OK port=xxxxx`。
+- 根路径返回 React + Ant Design H5 入口
+- H5 构建产物 `/assets/index-*` 已接入
+- `GET /api/state`
+- 演示模式 `POST /api/analyze`
+- 演示模式 `POST /api/hotspot`
+- `POST /api/hotspot/random`
+- `GET /api/hot/words`
+- `GET /export.hot.md`
 
-## 已执行验收
+可用临时数据目录验证持久化配置：
 
-| 用例 | 输入 | 结果 |
-|---|---|---|
-| 真实采集 | `BV1YQ4i6tEJv`，3 页，含楼中楼 | 279 条，对账成立 |
-| LLM 分析 | 239 条批次 | 约 82.9 秒 |
-| 情感对账 | 279 条 | 正 + 中 + 负 = 279 |
-| 无 Cookie | 未登录采集 | 约 3 条并提示可见范围 |
-| LLM 失败 | 无效 Key 或 429 | 规则降级并标注 |
-| 端口冲突 | 7860 被占用 | 自动切换 7861 |
-| 演示模式 | 断网、无 Key | 规则 10.9 秒，LLM 18.3 秒 |
+```powershell
+$env:YUJIAN_DATA_DIR="C:\Users\Lenovo\AppData\Local\Temp\opencode\yujian-data-test"
+python tests/smoke_test.py
+```
 
-## 待补充测试
+预期仍输出 `SMOKE_OK`，并在该目录生成 `yujian.db`。
 
-- 数据库只读场景的结果页兜底
-- 375px 手机端真机适配
-- 5,000 至 10,000 条评论压力测试
-- 30 条评论的方面情感人工抽查
+## 前端构建
+
+```bash
+cd frontend
+npm install
+npm run build
+```
+
+构建输出到 `frontend/dist`，由 `app.py` 直接托管。
+
+## 手动验收建议
+
+1. 手机宽度 390px 下检查底部 Tabs、表单、表格横向滚动。
+2. 桌面宽度 1440px 下检查限宽与卡片布局。
+3. 无 Key 时确认规则分析可完成。
+4. 断网时确认热点搜索切演示数据并提示。
+5. 微信开发者工具中导入 `miniprogram/`，确认 web-view 加载 H5。

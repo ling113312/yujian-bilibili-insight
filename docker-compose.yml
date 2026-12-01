@@ -1,0 +1,34 @@
+﻿services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 7860
+      YUJIAN_NO_BROWSER: 1
+      YUJIAN_DATA_DIR: /data
+    volumes:
+      - yujian-data:/data
+    expose:
+      - "7860"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      YUJIAN_DOMAIN: ${YUJIAN_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  yujian-data:
+  caddy-data:
+  caddy-config:

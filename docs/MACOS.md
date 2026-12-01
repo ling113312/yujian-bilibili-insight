@@ -1,10 +1,18 @@
 # 舆见 macOS 使用说明
 
-## 最快查看：网页演示版
+## 最快查看：H5 版
 
-解压后直接双击 **`网页演示版.html`**，用 Safari 打开即可看到内置 45 条评论的分析结果。
+新版界面是 React + Ant Design H5，位于 `frontend/`，由 `app.py` 直接托管。macOS 上需要 Python 3 和 Node.js 18+：
 
-这是静态演示，不能提交新视频，也不能导出文件，但足以展示产品界面、情感分布、方面分析、风险、主题、回复和选题建议。
+```bash
+cd frontend
+npm install
+npm run build
+cd ..
+python3 app.py
+```
+
+打开 `http://127.0.0.1:7860`。旧版 `网页演示版.html` 仅作为无构建产物时的回退，不是当前主界面。
 
 ## 完整交互：源码版
 

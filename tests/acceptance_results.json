@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-01 19:04:35",
+  "mode": "fault-injection",
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "B3",
+      "title": "无 Cookie：明确提示公开可见范围",
+      "ok": true,
+      "seconds": 20.531,
+      "detail": {
+        "ok": true,
+        "status_kind": "warn",
+        "status": "抓取完成：补测视频（BV1YQ4i6tEJv）｜页码 1｜抓取 6 条 = 入库 6 + 去重 0 + 失败 0｜分析引擎：规则兜底｜未配置 Cookie：仅采集公开可见范围，结果可能不完整。"
+      }
+    },
+    {
+      "id": "B6",
+      "title": "0 条评论：空态提示且不生成伪结论",
+      "ok": true,
+      "seconds": 0.0,
+      "detail": {
+        "ok": true,
+        "status_kind": "warn",
+        "status": "空态：该视频当前没有可见评论（0 条），未生成分析结论；可换视频或配置 Cookie 后重试。",
+        "empty_state": true
+      }
+    },
+    {
+      "id": "C1",
+      "title": "接口超时：错误提示与重试入口",
+      "ok": true,
+      "seconds": 0.0,
+      "detail": {
+        "ok": true,
+        "status_kind": "err",
+        "status": "网络/接口错误：timed out。请检查网络或稍后点击“开始分析”重试。"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Cookie 失效：自动切换公开范围",
+      "ok": true,
+      "seconds": 12.554,
+      "detail": {
+        "ok": true,
+        "status_kind": "warn",
+        "status": "抓取完成：补测视频（BV1YQ4i6tEJv）｜页码 1｜抓取 6 条 = 入库 6 + 去重 0 + 失败 0｜分析引擎：规则兜底｜Cookie 失效或权限不足：已自动切换公开可见范围，结果可能不完整。",
+        "calls": 2
+      }
+    },
+    {
+      "id": "C6",
+      "title": "导出异常：不击穿页面，返回可重试提示",
+      "ok": true,
+      "seconds": 0.0,
+      "detail": {
+        "ok": true,
+        "error": "导出失败：disk full。页面数据仍在，可重试。"
+      }
+    }
+  ]
+}

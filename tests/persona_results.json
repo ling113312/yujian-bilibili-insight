@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-12-01 19:05:43",
+  "mode": "role-play walkthrough (simulated, not real human users)",
+  "passed": 5,
+  "total": 5,
+  "avg_usefulness": 4.1,
+  "avg_seconds": 13.42,
+  "results": [
+    {
+      "persona": "小颖",
+      "role": "知识区 UP 主（12万粉）",
+      "task": "粘贴链接→看整体情绪→找最大负面→拿回复→导出",
+      "ok": true,
+      "seconds": 12.9,
+      "usefulness": 4,
+      "detail": {
+        "ok": true,
+        "usefulness": 4,
+        "total": 45,
+        "themes": 5,
+        "replies": 3,
+        "risk": "中",
+        "export_chars": 2403
+      }
+    },
+    {
+      "persona": "阿哲",
+      "role": "MCN 内容运营（8个账号）",
+      "task": "搜热点→看时间线/UP主→抽样本→送回评论分析→导出战报",
+      "ok": true,
+      "seconds": 16.82,
+      "usefulness": 4,
+      "detail": {
+        "ok": true,
+        "usefulness": 4,
+        "videos": 8,
+        "top_video": true,
+        "authors": 8,
+        "timeline": 8,
+        "pick": "AI编程 · 当事UP主回应：先把事情说清楚",
+        "send_to_insight": true
+      }
+    },
+    {
+      "persona": "林老师",
+      "role": "高校课程团队教师",
+      "task": "演示数据→核对总数/情感/对账→检查证据→导出CSV",
+      "ok": true,
+      "seconds": 14.79,
+      "usefulness": 5,
+      "detail": {
+        "ok": true,
+        "usefulness": 5,
+        "total": 45,
+        "sum_sentiment": 45,
+        "reconcile": true,
+        "themes_with_evidence": true,
+        "csv_lines": 46
+      }
+    },
+    {
+      "persona": "周宁",
+      "role": "品牌新媒体运营",
+      "task": "判断风险→看负面Top→拿回复与建议→导出报告",
+      "ok": true,
+      "seconds": 12.59,
+      "usefulness": 4,
+      "detail": {
+        "ok": true,
+        "usefulness": 4,
+        "risk": "中",
+        "replies": 3,
+        "suggestions": 3,
+        "topics": 3
+      }
+    },
+    {
+      "persona": "陈晨",
+      "role": "低技能新用户/手机端",
+      "task": "空/错误输入→恢复→看H5入口",
+      "ok": true,
+      "seconds": 9.98,
+      "usefulness": 3.5,
+      "detail": {
+        "ok": true,
+        "usefulness": 3.5,
+        "bad_input_error": "未识别到 B站视频/动态链接或 BV 号，请检查输入。",
+        "recovered": true,
+        "h5_entry": true
+      }
+    }
+  ]
+}
