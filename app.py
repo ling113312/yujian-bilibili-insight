@@ -582,10 +582,13 @@ def hot_demo(keyword, begin="", end="", notice=""):
 
 def run_hotspot(form):
     get = lambda k, d="": (form.get(k, [d])[0] or d)
+    STATE["hot_trace"] = []
+    add_trace("hot_trace", "Reason", "ok", "识别关键词与时间范围，选择热点搜索与排序")
     cfg = {"keyword": get("keyword").strip(), "begin": get("begin").strip(),
            "end": get("end").strip(), "pages": get("pages", "2"),
            "order": get("order", "click"), "cookie": get("cookie", "").strip()}
     if not cfg["keyword"]:
+        add_trace("hot_trace", "Observe-Error", "err", "关键词为空，停止热点检索")
         with LOCK:
             STATE["hot_status"] = "请输入明星、事件或关键词。"
             STATE["hot_status_kind"] = "err"
@@ -603,15 +606,19 @@ def run_hotspot(form):
         if demo:
             result = hot_demo(cfg["keyword"], cfg["begin"], cfg["end"])
             status, kind = "演示模式：已生成一组可交互的热点数据。", "ok"
+            add_trace("hot_trace", "Act-Search", "ok", "使用内置热点演示样本")
         else:
             result = search_bili_videos(cfg["keyword"], cfg["begin"], cfg["end"],
                                         cfg["pages"], cfg["order"], cookie)
             save_hot_snapshot(result)
             result["trend"] = hot_trend(cfg["keyword"])
             status, kind = "已从B站实时搜索：%s｜%d 条相关视频" % (cfg["keyword"], len(result["videos"])), "ok"
+            add_trace("hot_trace", "Act-Search", "ok", "实时检索返回 %d 条视频" % len(result["videos"]))
     except Exception as e:
         result = hot_demo(cfg["keyword"], cfg["begin"], cfg["end"], str(e))
         status, kind = "实时搜索失败，已切换演示数据：%s" % e, "warn"
+        add_trace("hot_trace", "Observe-Error", "warn", "实时检索失败，切换演示数据：%s" % str(e)[:100])
+    add_trace("hot_trace", "Answer", kind, "热点结果已生成：%d 条视频" % len(result.get("videos", [])))
     with LOCK:
         STATE["hot"] = result
         STATE["hot_status"] = status
@@ -1859,6 +1866,8 @@ def run_pipeline(form):
     STATE["active_tab"] = "insight"
     STATE["empty_state"] = False
     STATE["scope_note"] = ""
+    STATE["trace"] = []
+    add_trace("trace", "Reason", "ok", "识别输入类型，确定评论采集、清洗与规则统计范围")
     cfg = {
         "bvid": get("bvid"), "cookie": get("cookie"),
         "apikey": get("apikey"), "base": get("base"), "model": get("model"),
@@ -1889,9 +1898,11 @@ def run_pipeline(form):
         info = {"aid": "", "bvid": "DEMO", "title": "内置示例数据（无需登录）",
                 "owner": "舆见演示", "view": 0, "reply": len(raw)}
         pages_done = 0
+        add_trace("trace", "Act-Collect", "ok", "使用内置演示样本 %d 条，避免公网网络波动" % len(raw))
     else:
         bvid = extract_bvid(cfg["bvid"], cfg["cookie"])
         if not bvid:
+            add_trace("trace", "Observe-Error", "err", "未识别到 BV 号或链接，停止采集")
             STATE["status"] = "未识别到 B站视频/动态链接或 BV 号，请检查输入。"
             STATE["status_kind"] = "err"
             STATE["analysis"] = None
@@ -1899,7 +1910,11 @@ def run_pipeline(form):
         try:
             raw, info, pages_done, scope_note = fetch_comments_with_scope(
                 bvid, cfg["cookie"], pages, include_sub)
+            add_trace("trace", "Act-Collect", "ok",
+                      "完成公开评论采集：%d 条，页码 %d，%s" % (
+                          len(raw), pages_done, scope_note or "Cookie 范围正常"))
         except Exception as e:
+            add_trace("trace", "Observe-Error", "err", "采集失败，停止并提示：%s" % str(e)[:100])
             STATE["status"] = str(e)
             STATE["status_kind"] = "err"
             STATE["analysis"] = None
@@ -1907,6 +1922,7 @@ def run_pipeline(form):
             return
 
     if not raw:
+        add_trace("trace", "Observe-Empty", "warn", "0 条可见评论：进入空态，不生成结论")
         STATE["status"] = "空态：该视频当前没有可见评论（0 条），未生成分析结论；可换视频或配置 Cookie 后重试。"
         STATE["status_kind"] = "warn"
         STATE["analysis"] = None
@@ -1916,7 +1932,11 @@ def run_pipeline(form):
         return
 
     clean, stats = clean_and_dedup(raw)
+    add_trace("trace", "Observe-Clean", "ok",
+              "对账：抓取 %d = 入库 %d + 去重 %d + 失败 %d" % (
+                  stats["total"], stats["inserted"], stats["deduped"], stats["failed"]))
     if not clean:
+        add_trace("trace", "Observe-Empty", "warn", "清洗后无有效评论：进入空态，不生成结论")
         STATE["status"] = "空态：抓取到 %d 条，但清洗后无有效评论，未生成分析结论；可换视频或检查评论内容。" % len(raw)
         STATE["status_kind"] = "warn"
         STATE["analysis"] = None
@@ -1939,6 +1959,7 @@ def run_pipeline(form):
         eng = "规则兜底"
         kind = "ok"
 
+    add_trace("trace", "Answer", kind, "分析完成：入库 %d 条，引擎 %s" % (stats["inserted"], eng))
     if scope_note and kind == "ok":
         kind = "warn"
     quality_note = ""

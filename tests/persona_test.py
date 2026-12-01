@@ -77,10 +77,12 @@ def p1(base):
     a = state.get("analysis") or {}
     ins = a.get("insights") or {}
     md = get(base, "/export.md")
-    ok = bool(a.get("total")) and bool(ins.get("themes")) and bool(ins.get("replies")) and "数据对账" in md
+    trace = state.get("trace") or []
+    trace_ok = any(x.get("step") == "Reason" for x in trace) and any(x.get("step") == "Answer" for x in trace)
+    ok = bool(a.get("total")) and bool(ins.get("themes")) and bool(ins.get("replies")) and "数据对账" in md and trace_ok
     return {"ok": ok, "usefulness": 4, "total": a.get("total"),
             "themes": len(ins.get("themes") or []), "replies": len(ins.get("replies") or []),
-            "risk": (a.get("risk") or {}).get("level"), "export_chars": len(md)}
+            "risk": (a.get("risk") or {}).get("level"), "export_chars": len(md), "trace_steps": len(trace)}
 
 
 def p2(base):
@@ -92,8 +94,11 @@ def p2(base):
     # 热点样本送回评论分析（演示数据走同一入口）
     insight = analyze_demo(base)
     md = get(base, "/export.hot.md")
-    ok = bool(hot.get("videos")) and bool(stats.get("top_video")) and bool(pick.get("title")) and "热点战报" in md and bool((insight.get("analysis") or {}).get("total"))
+    hot_trace = hot_state.get("hot_trace") or []
+    trace_ok = any(x.get("step") == "Reason" for x in hot_trace) and any(x.get("step") == "Answer" for x in hot_trace)
+    ok = bool(hot.get("videos")) and bool(stats.get("top_video")) and bool(pick.get("title")) and "热点战报" in md and bool((insight.get("analysis") or {}).get("total")) and trace_ok
     return {"ok": ok, "usefulness": 4, "videos": len(hot.get("videos") or []),
+            "hot_trace_steps": len(hot_trace),
             "top_video": bool(stats.get("top_video")), "authors": len(hot.get("authors") or []),
             "timeline": len(hot.get("timeline") or []), "pick": pick.get("title", ""),
             "send_to_insight": bool((insight.get("analysis") or {}).get("total"))}

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01 19:04:35",
+  "generated_at": "2026-12-01 22:47:21",
   "mode": "fault-injection",
   "passed": 5,
   "total": 5,
@@ -8,7 +8,7 @@
       "id": "B3",
       "title": "无 Cookie：明确提示公开可见范围",
       "ok": true,
-      "seconds": 20.531,
+      "seconds": 11.968,
       "detail": {
         "ok": true,
         "status_kind": "warn",
@@ -42,7 +42,7 @@
       "id": "C2",
       "title": "Cookie 失效：自动切换公开范围",
       "ok": true,
-      "seconds": 12.554,
+      "seconds": 11.475,
       "detail": {
         "ok": true,
         "status_kind": "warn",

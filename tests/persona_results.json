@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-01 19:05:43",
+  "generated_at": "2026-12-01 22:48:18",
   "mode": "role-play walkthrough (simulated, not real human users)",
   "passed": 5,
   "total": 5,
   "avg_usefulness": 4.1,
-  "avg_seconds": 13.42,
+  "avg_seconds": 11.29,
   "results": [
     {
       "persona": "小颖",
       "role": "知识区 UP 主（12万粉）",
       "task": "粘贴链接→看整体情绪→找最大负面→拿回复→导出",
       "ok": true,
-      "seconds": 12.9,
+      "seconds": 10.27,
       "usefulness": 4,
       "detail": {
         "ok": true,
@@ -20,7 +20,8 @@
         "themes": 5,
         "replies": 3,
         "risk": "中",
-        "export_chars": 2403
+        "export_chars": 2300,
+        "trace_steps": 4
       }
     },
     {
@@ -28,16 +29,17 @@
       "role": "MCN 内容运营（8个账号）",
       "task": "搜热点→看时间线/UP主→抽样本→送回评论分析→导出战报",
       "ok": true,
-      "seconds": 16.82,
+      "seconds": 11.55,
       "usefulness": 4,
       "detail": {
         "ok": true,
         "usefulness": 4,
         "videos": 8,
+        "hot_trace_steps": 3,
         "top_video": true,
         "authors": 8,
         "timeline": 8,
-        "pick": "AI编程 · 当事UP主回应：先把事情说清楚",
+        "pick": "AI编程 · 路人视角：现场到底发生了什么",
         "send_to_insight": true
       }
     },
@@ -46,7 +48,7 @@
       "role": "高校课程团队教师",
       "task": "演示数据→核对总数/情感/对账→检查证据→导出CSV",
       "ok": true,
-      "seconds": 14.79,
+      "seconds": 11.52,
       "usefulness": 5,
       "detail": {
         "ok": true,
@@ -63,7 +65,7 @@
       "role": "品牌新媒体运营",
       "task": "判断风险→看负面Top→拿回复与建议→导出报告",
       "ok": true,
-      "seconds": 12.59,
+      "seconds": 9.28,
       "usefulness": 4,
       "detail": {
         "ok": true,
@@ -79,7 +81,7 @@
       "role": "低技能新用户/手机端",
       "task": "空/错误输入→恢复→看H5入口",
       "ok": true,
-      "seconds": 9.98,
+      "seconds": 13.84,
       "usefulness": 3.5,
       "detail": {
         "ok": true,
