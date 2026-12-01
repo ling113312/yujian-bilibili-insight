@@ -1,5 +1,7 @@
 # 长期公网部署
 
+当前已验证的 Render 免费公网实例：https://yujian-antd.onrender.com（首次访问约 30—60 秒冷启动）。下面保留 VPS + Caddy 自托管方案。
+
 目标：得到一个不依赖临时隧道、重启后仍可访问的固定 HTTPS 地址，例如：
 
 ```text
@@ -168,11 +170,11 @@ docker compose ps
 
 ## 十一、Render 备选方案
 
-项目已包含 `render.yaml`，也可部署到 Render：
+项目已包含 `render.yaml`，当前已部署到 Render：https://yujian-antd.onrender.com。
 
 1. 把代码推到 GitHub；
 2. 在 Render 新建 Blueprint，选择该仓库；
 3. 使用 Docker 环境部署；
 4. Render 会给出固定的 `https://<服务名>.onrender.com` 地址。
 
-注意：Render 免费实例会休眠，首次访问较慢；若要求长期即时可用，应使用付费实例或本文的 VPS + Caddy 方案。绑定自有域名后，地址可长期保持为 `https://yujian.example.com/`。
+注意：Render 免费实例会休眠，首次访问较慢；答辩前先访问预热。若要求长期即时可用，应使用付费实例或本文的 VPS + Caddy 方案。绑定自有域名后，地址可长期保持为 `https://yujian.example.com/`。

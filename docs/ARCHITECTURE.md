@@ -87,7 +87,7 @@ GET  /export.hot.md
 - `Dockerfile`：多阶段构建 H5，再复制到 Python 运行时；`/data` 为持久化卷。
 - `docker-compose.yml`：应用容器 + Caddy 反向代理。
 - `Caddyfile`：按 `YUJIAN_DOMAIN` 自动申请和续期 HTTPS 证书。
-- 生产访问形态：`https://固定域名/`，不使用 `trycloudflare.com` 临时隧道。
+- 当前生产访问形态：`https://yujian-antd.onrender.com`（Render 免费 Docker 实例，HTTPS 已验证）；固定域名 + Caddy 为自托管备选，不使用 `trycloudflare.com` 临时隧道作为最终链接。
 
 ## 关键取舍
 

@@ -1,6 +1,7 @@
 ﻿# 舆见 · B站评论区舆情洞察与热点百宝箱
 
 GitHub: https://github.com/ling113312/yujian-bilibili-insight
+在线体验: https://yujian-antd.onrender.com
 
 「舆见」是一个面向中小 B 站创作者的本地分析工具：既可以粘贴视频、动态或 BV 号做评论区舆情分析，也可以输入明星、事件或关键词，查看 B站热度、时间段最热视频、UP主擂台、事件时间线与热点战报。
 
@@ -101,7 +102,7 @@ npm run dev
 
 ## 分享给别人
 
-`127.0.0.1` 只能本机访问，不能直接发给别人。长期稳定链接应使用固定域名 + 固定服务器 + HTTPS，完整步骤见 [docs/DEPLOY.md](docs/DEPLOY.md)。
+`127.0.0.1` 只能本机访问，不能直接发给别人。当前已部署 Render 公网实例：https://yujian-antd.onrender.com（免费实例，首次访问约 30—60 秒冷启动）；自托管固定域名 + HTTPS 的完整步骤见 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
 ### 长期公网地址（推荐）
 
@@ -113,7 +114,7 @@ npm run dev
 4. 执行 `docker compose up -d --build`。
 5. Caddy 自动申请 HTTPS 证书，访问 `https://你的域名/`。
 
-也可部署到 Render：`render.yaml` 已提供 Docker 配置，免费实例会休眠；长期即时可用应使用付费实例或自有服务器。微信小程序需要把 HTTPS 域名加入「业务域名」白名单，再填入 `miniprogram/app.js` 的 `h5Url`。
+当前已部署到 Render：`https://yujian-antd.onrender.com`，`render.yaml` 提供 Docker 配置；免费实例会休眠，首次访问需预热。微信小程序需要把 HTTPS 域名加入「业务域名」白名单，再填入 `miniprogram/app.js` 的 `h5Url`。
 
 ### 临时隧道（不用于交付）
 
