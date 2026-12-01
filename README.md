@@ -2,6 +2,8 @@
 
 GitHub: https://github.com/ling113312/yujian-bilibili-insight
 在线体验: https://yujian-antd.onrender.com
+公网验证: [docs/PUBLIC_VERIFY.md](docs/PUBLIC_VERIFY.md)
+演示脚本: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
 
 「舆见」是一个面向中小 B 站创作者的本地分析工具：既可以粘贴视频、动态或 BV 号做评论区舆情分析，也可以输入明星、事件或关键词，查看 B站热度、时间段最热视频、UP主擂台、事件时间线与热点战报。
 
@@ -175,11 +177,15 @@ H5 与小程序壳共用以下 JSON API：
 python tests/smoke_test.py
 python tests/acceptance_test.py
 python tests/persona_test.py
+python tests/public_smoke_test.py
+python tests/user_test_kit/analyze_results.py tests/user_test_kit/results.csv
 ```
 
 - `smoke_test.py`：启动临时端口，检查 H5 入口、`/api/state`、演示分析、热点搜索、热点盲盒、热词接口和热点战报导出。
 - `acceptance_test.py`：B3/B6/C1/C2/C6 故障注入补测，结果写入 `tests/acceptance_results.json`。
 - `persona_test.py`：5 个角色化任务走查（模拟，不是真人实验），结果写入 `tests/persona_results.json` 与 `.md`。
+- `public_smoke_test.py`：验证 Render 公网 HTTPS、H5 资源、健康接口、示例分析、热点和执行轨迹，结果写入 `tests/public_smoke_results.json`。
+- `tests/user_test_kit/`：真实 5 人任务测试套件（知情同意、任务脚本、CSV、汇总脚本）；未填真实数据时不会生成统计结论。
 
 前端单独构建检查：
 

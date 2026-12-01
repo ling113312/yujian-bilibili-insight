@@ -48,3 +48,22 @@ npm run build
 3. 无 Key 时确认规则分析可完成。
 4. 断网时确认热点搜索切演示数据并提示。
 5. 微信开发者工具中导入 `miniprogram/`，确认 web-view 加载 H5。
+
+## 公网验证
+
+```powershell
+python tests/public_smoke_test.py
+```
+
+默认验证 `https://yujian-antd.onrender.com`，检查健康接口、首页、H5 资源、状态接口、示例分析 trace 和热点 trace。结果写入 `tests/public_smoke_results.json`。
+
+## 真实用户测试
+
+`tests/user_test_kit/` 提供知情同意、主试脚本、CSV 模板和汇总脚本：
+
+```powershell
+python tests/user_test_kit/analyze_results.py tests/user_test_kit/results.csv
+```
+
+未填写真实数据时会返回 `NO_DATA`，不得用模板冒充真人结果。只有真实完成 5 人任务测试后，才能把统计写入说明书和 PPT。
+

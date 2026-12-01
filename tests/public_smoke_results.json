@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-01 23:06:14",
+  "base": "https://yujian-antd.onrender.com",
+  "passed": 6,
+  "total": 6,
+  "seconds": 26.08,
+  "checks": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "home",
+      "ok": true,
+      "detail": "bytes=580"
+    },
+    {
+      "name": "h5_asset",
+      "ok": true,
+      "detail": "/assets/index-CYtwfMaN.js bytes=1318354"
+    },
+    {
+      "name": "state_api",
+      "ok": true,
+      "detail": "keys=18"
+    },
+    {
+      "name": "demo_analyze",
+      "ok": true,
+      "detail": "total=45 trace=Reason>Act-Collect>Observe-Clean>Answer"
+    },
+    {
+      "name": "hotspot_demo",
+      "ok": true,
+      "detail": "videos=8 trace=Reason>Act-Search>Answer"
+    }
+  ]
+}
